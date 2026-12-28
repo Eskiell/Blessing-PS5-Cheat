@@ -13,35 +13,7 @@ fixtures are identified in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Firmware support
 
-Blessing supports PS5 firmware **10.00 through 14.40**, built against a pinned
-commit of the [PS5 Payload
-SDK](https://github.com/ps5-payload-dev/sdk),
-`d981b98252c527df2e45a91a643a50d6df5a7f84` ("Added 14.40 Support"). That
-commit's kernel offset table resolves the `kernel_get_proc`, `kernel_copyout`,
-and `kernel_copyin` offsets used by the `kdirect` backend for every firmware in
-the range: `0x10000000`–`0x10600000`, `0x11000000`–`0x11600000`,
-`0x12000000`–`0x12700000`, `0x13000000`–`0x13600000`, plus `0x14000000`,
-`0x14100000`, `0x14200000`, `0x14220000`, `0x14230000` (14.23), and
-`0x14400000` (14.40).
-
-No released SDK archive includes 14.40 yet: the newest tag, `v0.50`, predates
-that commit and its table ends at `0x14220000`, so the SDK is built from the
-pinned commit. The release workflow enforces this by checking for
-`case 0x14400000:` in the SDK sources and for the `0x14400000` entry in the
-generated `crt1.o`. Firmware 14.41 and later are outside this release because
-the pinned commit has no offsets for them; the SDK added 14.42 in a later,
-unpinned commit.
-
-In `automatic` mode the firmware reported by the console picks the memory
-backend: firmware `>= 8.40` uses `kdirect`, earlier releases use `mdbg`. Since
-the supported range starts at 10.00, `kdirect` is selected on every supported
-firmware; `MEMORY_BACKEND=mdbg` still forces the debugger path.
-
-This is SDK-level coverage (offsets and APIs), not a per-console validation
-claim. Run the [PS5 test checklist](docs/PS5_TEST_CHECKLIST.md) for each firmware
-you intend to declare as tested, recording console, firmware, backend, and
-commit.
-
+Blessing supports PS5 firmware **10.00 through 14.40** 
 ## Development
 
 ```sh
