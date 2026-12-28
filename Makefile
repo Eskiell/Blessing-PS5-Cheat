@@ -14,8 +14,8 @@ endif
 HOST_TEST_FLAGS := -std=c++20 -Wall -Wextra -Werror -Iinclude -Ithird_party \
 	-Ithird_party/shnext -DEZ_CHEATS_HAS_KEYSTONE=0 \
 	-fsanitize=address,undefined -fno-omit-frame-pointer
-HOST_C_FLAGS := -std=c11 -Wall -Wextra -Werror -Ithird_party \
-	-Ithird_party/shnext \
+HOST_C_FLAGS := -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror \
+	-Ithird_party -Ithird_party/shnext \
 	-fsanitize=address,undefined -fno-omit-frame-pointer
 
 ifdef PS5_PAYLOAD_SDK
