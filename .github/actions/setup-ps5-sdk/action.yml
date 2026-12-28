@@ -1,5 +1,5 @@
 name: Set up PS5 Payload SDK
-description: Builds the pinned PS5 Payload SDK that carries the 14.23 kernel offsets.
+description: Builds the pinned PS5 Payload SDK that carries the 14.40 kernel offsets.
 
 inputs:
   sdk-ref:
@@ -39,16 +39,16 @@ runs:
           https://github.com/ps5-payload-dev/sdk.git "${{ inputs.sdk-ref }}"
         git -C "$src" checkout -q FETCH_HEAD
         git -C "$src" --no-pager log -1 --format='SDK %H %ci %s'
-        # Fail loudly if the pinned commit does not know about firmware 14.23.
-        grep -q 'case 0x14230000:' "$src/crt/kernel.c"
+        # Fail loudly if the pinned commit does not know about firmware 14.40.
+        grep -q 'case 0x14400000:' "$src/crt/kernel.c"
         make -C "$src" -j1 install DESTDIR="$RUNNER_TEMP/ps5-payload-sdk"
 
-    - name: Verify the 14.23 firmware table
+    - name: Verify the 14.40 firmware table
       shell: bash
       run: |
         sdk="$RUNNER_TEMP/ps5-payload-sdk"
         test -f "$sdk/toolchain/prospero.mk"
-        python3 -c "import struct, sys; data = open(sys.argv[1], 'rb').read(); sys.exit(0 if struct.pack('<I', 0x14230000) in data else 1)" \
+        python3 -c "import struct, sys; data = open(sys.argv[1], 'rb').read(); sys.exit(0 if struct.pack('<I', 0x14400000) in data else 1)" \
           "$sdk/target/lib/crt1.o"
 
     - name: Export SDK path

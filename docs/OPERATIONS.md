@@ -4,16 +4,16 @@
 
 - PS5 Payload SDK com os headers e bibliotecas de kernel, mdbg, system service
   e pthread. Use o commit fixado
-  `6dfb63e80473652badecb1bbe56897a884fd0733` do
+  `d981b98252c527df2e45a91a643a50d6df5a7f84` do
   [ps5-payload-dev/sdk](https://github.com/ps5-payload-dev/sdk): é o primeiro commit
-  com os offsets do firmware 14.23 (`case 0x14230000:` em `crt/kernel.c`).
-  Nenhum arquivo de release do SDK traz 14.23 — a tag `v0.50` termina em
-  `0x14220000`, então o SDK precisa ser compilado do código-fonte:
+  com os offsets do firmware 14.40 (`case 0x14400000:` em `crt/kernel.c`).
+  Nenhum arquivo de release do SDK traz 14.40 — a tag mais recente, `v0.50`,
+  termina em `0x14220000`, então o SDK precisa ser compilado do código-fonte:
 
   ```sh
   git clone https://github.com/ps5-payload-dev/sdk.git
   cd sdk
-  git checkout 6dfb63e80473652badecb1bbe56897a884fd0733
+  git checkout d981b98252c527df2e45a91a643a50d6df5a7f84
   make -j1 install DESTDIR=/opt/ps5-payload-sdk
   ```
 

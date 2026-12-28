@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # First sdk commit with firmware 14.23 (0x14230000) offsets; newer than tag v0.50.
-  PS5_SDK_REF: 6dfb63e80473652badecb1bbe56897a884fd0733
+  # First sdk commit with firmware 14.40 (0x14400000) offsets; newer than tag v0.50.
+  PS5_SDK_REF: d981b98252c527df2e45a91a643a50d6df5a7f84
 
 jobs:
   build:
