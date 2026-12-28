@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # First sdk commit with firmware 14.23 (0x14230000) offsets; newer than tag v0.50.
+  PS5_SDK_REF: 6dfb63e80473652badecb1bbe56897a884fd0733
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Set up PS5 Payload SDK
+        id: sdk
+        uses: ./.github/actions/setup-ps5-sdk
+        with:
+          sdk-ref: ${{ env.PS5_SDK_REF }}
+
+      - name: Host tests
+        env:
+          PS5_PAYLOAD_SDK: ${{ steps.sdk.outputs.sdk-path }}
+        run: make host-test
+
+      - name: Build blessing.elf
+        env:
+          PS5_PAYLOAD_SDK: ${{ steps.sdk.outputs.sdk-path }}
+        run: make all
+
+      - name: Verify payload artifact
+        run: |
+          test -s blessing.elf
+          head -c 4 blessing.elf | od -An -c | tr -d ' \n' | grep -qx '177ELF'

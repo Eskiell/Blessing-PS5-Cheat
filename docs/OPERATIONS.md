@@ -3,7 +3,23 @@
 ## Requisitos e build
 
 - PS5 Payload SDK com os headers e bibliotecas de kernel, mdbg, system service
-  e pthread.
+  e pthread. Use o commit fixado
+  `6dfb63e80473652badecb1bbe56897a884fd0733` do
+  [ps5-payload-dev/sdk](https://github.com/ps5-payload-dev/sdk): é o primeiro commit
+  com os offsets do firmware 14.23 (`case 0x14230000:` em `crt/kernel.c`).
+  Nenhum arquivo de release do SDK traz 14.23 — a tag `v0.50` termina em
+  `0x14220000`, então o SDK precisa ser compilado do código-fonte:
+
+  ```sh
+  git clone https://github.com/ps5-payload-dev/sdk.git
+  cd sdk
+  git checkout 6dfb63e80473652badecb1bbe56897a884fd0733
+  make -j1 install DESTDIR=/opt/ps5-payload-sdk
+  ```
+
+  No Ubuntu, o build do SDK precisa de `clang-18`, `lld-18` e `llvm-18`; no
+  macOS, o `llvm@18` do Homebrew atende. O `libcxx.sh` do SDK não é necessário
+  para este payload.
 - Node.js e npm compatíveis com o lockfile do frontend.
 - Toolchain de host com suporte a C++20 para executar os testes.
 
